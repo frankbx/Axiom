@@ -4,8 +4,9 @@ Axiom is a personal, daily-frequency quantitative trading system for mainland Ch
 being developed as a Python modular monolith, beginning with deterministic backtesting and advancing
 to paper trading only after the accounting and execution model are demonstrably correct.
 
-M0 establishes the engineering baseline only. No strategy, market-data, matching, ledger, database,
-web, or broker functionality is implemented yet.
+The repository currently contains the engineering baseline, an immutable Tushare data foundation,
+and a pure daily selection research slice. Matching, ledger, databases, web applications, and broker
+integrations are not implemented.
 
 ## Requirements
 
@@ -43,6 +44,48 @@ py -m uv run pytest
 ```
 
 All five commands must succeed before a code change is considered complete.
+
+## Data MVP
+
+The first data foundation uses Tushare as a single source for explicitly requested, unadjusted A-share
+daily bars, instrument metadata, and trading calendars. Install the project normally with
+`uv sync --group dev`; the Tushare Python SDK is used at the provider boundary and its DataFrame never
+crosses into the application layer. The local token is read from `src/token` by default, or from
+`AXIOM_TUSHARE_TOKEN_FILE` when that environment variable is set. The token file is ignored by Git and
+must contain one line only.
+
+```powershell
+axiom data fetch `
+  --start 2024-01-01 `
+  --end 2024-12-31 `
+  --symbols 000001.SZ,600000.SH
+
+axiom data validate --snapshot <snapshot-id>
+axiom data query --snapshot <snapshot-id> --symbol 000001.SZ
+
+axiom data fetch-instruments
+axiom data fetch-calendar --exchange SSE --start 2024-01-01 --end 2024-12-31
+
+axiom data fetch-adjustment-factors `
+  --start 2024-01-01 --end 2024-12-31 --symbols 000001.SZ,600000.SH
+axiom data fetch-daily-basic `
+  --start 2024-01-01 --end 2024-12-31 --symbols 000001.SZ,600000.SH
+axiom data fetch-sw-memberships
+axiom data fetch-sw-daily `
+  --start 2024-01-01 --end 2024-12-31 --industries 801780.SI
+```
+
+Raw responses, normalized Parquet files, and snapshot manifests are written below `data/`, which is
+ignored by Git. The snapshot ID must be supplied when querying data for a reproducible backtest.
+
+## Daily selection research
+
+`axiom.selection.screen_daily_candidates` consumes explicit raw-bar, adjustment-factor,
+daily-basic, instrument, calendar, Shenwan-membership, and Shenwan-daily snapshots. It calculates
+ATR14, consolidation, breakout-volume confirmation, market breadth, and relative strength inside
+Axiom; it does not depend on `stk_factor_pro` and never creates an order. The visible
+`SelectionConfig.research_v1()` values are research starting assumptions rather than validated
+trading parameters. See `docs/daily-selection.md` for the complete contract and limitations.
 
 ## Repository map
 

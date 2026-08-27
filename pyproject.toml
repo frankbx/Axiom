@@ -8,7 +8,13 @@ version = "0.1.0"
 description = "A personal, daily-frequency A-share quantitative trading system."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "pyarrow>=18,<24",
+    "tushare>=1.4,<2",
+]
+
+[project.scripts]
+axiom = "axiom.cli:main"
 
 [dependency-groups]
 dev = [

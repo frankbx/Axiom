@@ -72,3 +72,26 @@ inputs, replay must produce the same ordered events and outputs.
 M0 contains no trading entities, strategies, market-data schemas, matching engine, ledger,
 persistence, scheduler, web application, database, or broker integration. Those enter only through
 their roadmap milestones and accepted architecture decisions.
+
+## Data foundation MVP
+
+The initial data implementation is deliberately smaller than the intended multi-source platform. It
+uses one Tushare Python SDK adapter for unadjusted daily bars, instrument metadata, and trading
+calendars. Provider-neutral records, validation, raw response retention, Parquet normalized storage,
+and snapshot manifests are shared by all three datasets. A query must name a snapshot;
+there is no implicit latest-data query in the backtest path.
+
+AkShare, public web adapters, multi-source routing and reconciliation, row-level publication times,
+and real-time data remain future extensions behind the same provider and query ports.
+
+## Daily selection research slice
+
+M2.1 extends the same immutable snapshot mechanism to Tushare adjustment factors, daily-basic
+observations, effective-dated Shenwan memberships, and Shenwan industry bars. The `selection` module
+is an inner, provider-neutral calculation boundary: it accepts typed observations and explicit input
+snapshot identities and returns research candidates plus diagnostics. It imports no Tushare or
+storage adapter and performs no portfolio, order, fill, or account behavior.
+
+Raw prices and adjustment factors remain separately persisted. The selection module may construct
+adjusted research values, but its output is investment research intent rather than an execution
+price. See `docs/adr/0003-daily-selection-research-slice.md` and `docs/daily-selection.md`.

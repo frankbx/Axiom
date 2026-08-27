@@ -19,11 +19,24 @@ Define typed value objects and state transitions for money, instruments, orders,
 accounts, and trading dates. Use small hand-calculated fixtures and property-focused tests. Do not
 add persistence or external data providers.
 
-## M2 — Data foundation
+## M2 — Data foundation (MVP complete)
 
-Define provider-neutral schemas, immutable raw ingestion, normalized daily-bar storage, trading
-calendar handling, data validation, and point-in-time queries. Start with local fixtures before
-connecting a remote provider.
+Delivered the Tushare-only vertical slice: provider-neutral daily-bar, instrument-master, and
+trading-calendar records; immutable raw ingestion; normalized Parquet storage; snapshot manifests;
+validation; and explicit-snapshot queries. Add AkShare, public web adapters, multi-source
+reconciliation, and broader datasets only after this slice is verified.
+
+## M2.1 — Daily selection research slice (complete)
+
+Extend immutable snapshots to adjustment factors, daily liquidity/capitalization data, and
+effective-dated Shenwan industry data. Produce deterministic, close-confirmed breakout research
+candidates without portfolio, execution, or account behavior. Keep all material screening parameters
+explicit and record every input snapshot identity.
+
+Exit criterion: adjusted research prices remain separate from raw prices; a T-1 breakout requires a
+T close confirmation; the earliest execution session is later than T; missing and future-captured
+inputs reject safely; offline tests cover provider normalization, snapshot replay, corporate-action
+continuity, and false-breakout rejection.
 
 ## M3 — Minimal backtest loop
 

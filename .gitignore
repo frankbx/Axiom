@@ -24,10 +24,12 @@ dist/
 .env
 .env.*
 !.env.example
+/src/token
+/src/token.*
 
 # Market data and generated reports are local artifacts
-data/
-reports/
+/data/
+/reports/
 
 # Editors, operating systems, and Codex logs
 .idea/

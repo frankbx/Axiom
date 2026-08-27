@@ -38,6 +38,9 @@ accounting.
 
 ## Engineering workflow
 
+- Read and comply with `docs/coding-standards.md` before editing Python code, tests, configuration,
+  or documentation that defines code behavior. Its **MUST** rules are mandatory; any exception
+  requires an accepted ADR and explicit approval in the task.
 - Make the smallest coherent change that satisfies the current acceptance criteria.
 - Do not implement speculative future milestones while completing the current task.
 - Add or update tests for every behavioral change, including negative and boundary cases.

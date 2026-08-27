@@ -14,6 +14,8 @@ Use these terms consistently in code, tests, configuration, and documentation.
 | Adjusted series | A derived historical series used for comparability in research and features |
 | Instrument | A uniquely identified tradable security plus its effective-dated metadata |
 | Strategy intent | A score, ranking, or target exposure produced without directly mutating an account |
+| Selection candidate | A research-screening result that has passed configured filters; it is not an order or a claim of tradeability |
+| Confirmation session | The trading session whose close verifies that a prior close-derived signal remains valid |
 | Target position | Desired portfolio exposure before order sizing and execution constraints |
 | Order | An instruction submitted to a simulated or authorized external broker |
 | Fill | A confirmed execution of some order quantity at an observed or simulated execution price |
